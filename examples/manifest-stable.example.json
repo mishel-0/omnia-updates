@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "filename": "Omnia-example.dmg",
+      "platform": "macos-aarch64",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 1,
+      "url": "https://github.com/mishel-0/omnia-updates/releases/download/v0.0.0-example/Omnia-example.dmg"
+    }
+  ],
+  "channel": "stable",
+  "force_security": false,
+  "notes": "EXAMPLE ONLY - unsigned placeholder, never served to installs.",
+  "released_at": "2026-12-21T00:00:00Z",
+  "rollout_percent": 0,
+  "schema": 1,
+  "signature": "",
+  "version": "0.0.0-example",
+  "product": "omnia"
+}
