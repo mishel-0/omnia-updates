@@ -1,0 +1,65 @@
+name: Publish signed Omnia update
+"on":
+  push:
+    paths: ["release/trigger.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: omnia-publish-update
+  cancel-in-progress: false
+jobs:
+  publish-macos:
+    name: Build macOS dmg, sign manifest, publish, verify live
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Read release trigger
+        id: rel
+        run: |
+          python3 - <<'PY'
+          import json, os
+          t = json.load(open("release/trigger.json"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"version={t['version']}\n")
+              f.write(f"channel={t.get('channel','stable')}\n")
+              f.write(f"rollout={t.get('rollout',100)}\n")
+              f.write(f"notes={t['notes']}\n")
+          print(t)
+          PY
+      - name: Decrypt source bundle
+        env:
+          OMNIA_UPDATE_SIGNING_SEED_HEX: ${{ secrets.OMNIA_UPDATE_SIGNING_SEED_HEX }}
+        run: |
+          set -euo pipefail
+          test -n "$OMNIA_UPDATE_SIGNING_SEED_HEX" || { echo "::error::secret missing"; exit 1; }
+          python3 tools/bundle_crypto.py decrypt-chunks release/source-v12.b64.part-* /tmp/omnia-source.zip
+          mkdir -p /tmp/omnia-src && unzip -q /tmp/omnia-source.zip -d /tmp/omnia-src
+          ls /tmp/omnia-src
+      - name: Build dmg
+        env:
+          OMNIA_APP_VERSION: ${{ steps.rel.outputs.version }}
+        working-directory: /tmp/omnia-src
+        run: bash scripts/build-mac.sh
+      - name: Sign publish verify
+        env:
+          OMNIA_UPDATE_SIGNING_SEED_HEX: ${{ secrets.OMNIA_UPDATE_SIGNING_SEED_HEX }}
+          OMNIA_UPDATE_SIGNING_KEY_HEX: ${{ secrets.OMNIA_UPDATE_SIGNING_SEED_HEX }}
+          OMNIA_UPDATE_HOST: github
+          OMNIA_UPDATE_GITHUB_REPO: ${{ github.repository }}
+          OMNIA_UPDATE_GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.rel.outputs.version }}
+          CHANNEL: ${{ steps.rel.outputs.channel }}
+          ROLLOUT: ${{ steps.rel.outputs.rollout }}
+          NOTES: ${{ steps.rel.outputs.notes }}
+        working-directory: /tmp/omnia-src
+        run: |
+          set -euo pipefail
+          DMG="apps/omnia-rune/target/bundle/omnia-rune-macos-aarch64.dmg"
+          test -f "$DMG"
+          cp "$DMG" "/tmp/Omnia-${VERSION}-macos-aarch64.dmg"
+          python3 scripts/publish-update.py release --version "$VERSION" --allow-same-version --channel "$CHANNEL" --rollout "$ROLLOUT" --notes "$NOTES" --out-dir /tmp/dist --artifact "macos-aarch64=/tmp/Omnia-${VERSION}-macos-aarch64.dmg"
