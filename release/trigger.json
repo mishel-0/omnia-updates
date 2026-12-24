@@ -1,1 +1,1 @@
-{"version": "0.2.2", "channel": "stable", "rollout": 100, "retry": 3, "notes": "Analyse any medical file: preview on choose, patient optional. Update check fixed. Cleaner report PDF."}
+{"version": "0.2.3", "channel": "stable", "rollout": 100, "notes": "Reliability update: backend auto-restart supervisor, model health checks, persistent task queue, diagnostics bundle, BIOX network visual."}
