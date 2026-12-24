@@ -1,1 +1,1 @@
-{"version": "0.2.3", "channel": "stable", "rollout": 100, "notes": "Reliability update: backend auto-restart supervisor, model health checks, persistent task queue, diagnostics bundle, BIOX network visual, smoother onboarding motion, cleaner text throughout.", "retry": 11}
+{"version": "0.2.3", "channel": "stable", "rollout": 100, "notes": "Reliability update: backend auto-restart supervisor, model health checks, persistent task queue, diagnostics bundle, BIOX network visual, smoother onboarding motion, cleaner text throughout.", "retry": 12}
