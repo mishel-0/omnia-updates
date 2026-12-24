@@ -1,1 +1,1 @@
-{"version": "0.2.1", "channel": "stable", "rollout": 100, "notes": "Fixes from testing: slide thumbnails, job queue, clearer errors, BIOX and Reports text."}
+{"version": "0.2.2", "channel": "stable", "rollout": 100, "notes": "Analyse any medical file: preview on choose, patient optional. Update check fixed. Cleaner report PDF."}
