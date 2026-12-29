@@ -1,1 +1,1 @@
-{"version": "0.2.5", "channel": "stable", "rollout": 100, "notes": "Update installs properly now, with Restart Omnia in Settings and Restart to apply after download. Plain doctor words, Download Model, Omnia Report runs on this computer. Research use only; clinician confirms.", "retry": 2}
+{"version": "0.2.5", "channel": "stable", "rollout": 100, "notes": "Update installs properly now, with Restart Omnia in Settings and Restart to apply after download. Plain doctor words, Download Model, Omnia Report runs on this computer. Research use only; clinician confirms.", "retry": 3}
