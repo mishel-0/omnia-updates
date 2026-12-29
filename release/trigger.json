@@ -1,1 +1,1 @@
-{"version": "0.2.5", "channel": "stable", "rollout": 100, "notes": "Update installs properly now, with Restart Omnia in Settings and Restart to apply after download. Plain doctor words, Download Model, Omnia Report runs on this computer. Research use only; clinician confirms.", "retry": 3}
+{"version": "0.2.5", "channel": "stable", "rollout": 100, "notes": "Small update: updates now install properly with Restart Omnia in Settings, and Ask Omnia explains clearly when a folder has no reports yet and how to add the first one. Research use only; clinician confirms.", "retry": 4}
