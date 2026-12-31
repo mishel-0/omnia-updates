@@ -1,1 +1,1 @@
-{"version": "0.2.8", "channel": "stable", "rollout": 100, "notes": "Marked regions fixed: only areas Omnia really weighted are marked, clustered marks merged, markers click correctly and stay on the slide. Research use only; clinician confirms.", "retry": 1}
+{"version": "0.2.8", "channel": "stable", "rollout": 100, "notes": "Marked regions fixed: only areas Omnia really weighted are marked, clustered marks merged, markers click correctly and stay on the slide. Research use only; clinician confirms.", "retry": 2}
