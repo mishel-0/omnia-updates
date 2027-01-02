@@ -1,1 +1,1 @@
-{"version": "0.2.9", "channel": "stable", "rollout": 100, "notes": "Sign-in fixed: forgot-password reset on this computer (patient data kept), setup reopens, Remove Omnia guide in Settings. Research use only; clinician confirms.", "retry": 1}
+{"version": "0.2.10", "channel": "stable", "rollout": 100, "notes": "Startup fixed: no more stuck Checking/Not connected after fresh install. Real reason shown, Try again restarts, logs captured. Research use only; clinician confirms.", "retry": 1}
